@@ -16,3 +16,4 @@ alpaca-trade-api
 
 scipy
 
+pandas-datareader
