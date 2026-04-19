@@ -1,0 +1,17 @@
+Stock Correlations -> statistically between -1 and 1, a value of 1 indicates perfect positive correlation, a value of -1 indicates 
+perfect negative correlation, and a value of 0 indicates no linear relationship
+
+Using riskfolio.var_info_matrix, returns the correlations between positions in the portfolio 
+
+           AAPL     GOOGL      NVDA      AVGO
+AAPL   0.000000  0.733449  0.678782  0.730210
+GOOGL  0.733449 -0.000000  0.771271  0.714548
+NVDA   0.678782  0.771271  0.000000  0.601035
+AVGO   0.730210  0.714548  0.601035  0.000000
+
+In this example, AAPL and GOOGL are very positively correlated, at 0.733 correlation coefficient. 
+
+Stock Volatility -> represents how greatly the price of a stock swings from its mean price in the positive and negative direction in
+terms of return percentage
+
+[0.45, -0.65, 0.32, 0.56, -0.25]

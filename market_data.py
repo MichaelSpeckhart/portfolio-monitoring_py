@@ -109,7 +109,11 @@ class Portfolio:
         self.positions = positions
 
     def get_returns_dataframe(self, start: str, end: str) -> pd.DataFrame:
+        """
         
+        """
+
+
         returns = [p.company.get_returns(start, end) for p in self.positions]
 
         return pd.concat(returns, axis=1)
@@ -153,11 +157,11 @@ class MarketDataClient:
     def get_info(self, ticker: str):
         pass
 
-    def get_bars(self, ticker: str, start: str, end: str, timeframe = TimeFrame.Day) -> pd.DataFrame:
+    def get_bars(self, ticker: str, start: str, end: str, timeframe: TimeFrame = TimeFrame.Month) -> pd.DataFrame:
         return self.api.get_bars(ticker, timeframe, start, end, adjustment='raw').df  
     
-    def get_returns(self, ticker: str, start: str, end: str) -> pd.Series:
-        bars = self.get_bars(ticker, start, end)
+    def get_returns(self, ticker: str, start: str, end: str, timeframe: TimeFrame = TimeFrame.Month) -> pd.Series:
+        bars = self.get_bars(ticker, start, end, timeframe)
 
         #print(bars.columns.to_list())
 
@@ -265,11 +269,20 @@ class MarketDataClientTest(unittest.TestCase):
 
         weighted_returns = portfolio.get_portfolio_returns(start, end)
 
-        weighted_returns.plot(title=portfolio.name)
-        plt.axhline(0, color='red', linewidth=0.8)
-        plt.ylabel('Daily Return')
-        plt.tight_layout()
-        plt.show()
+        # weighted_returns.plot(title=portfolio.name)
+        # plt.axhline(0, color='red', linewidth=0.8)
+        # plt.ylabel('Daily Return')
+        # plt.tight_layout()
+        # plt.show()
+
+    def test_get_company_stock_info(self):
+        client = MarketDataClient()
+
+        aapl    = Company("AAPL", client)
+
+        info = aapl.get_company_info()
+
+        print(f'{aapl.ticker} Market Cap: ${info.market_cap:,.2f}')
 
         
 
